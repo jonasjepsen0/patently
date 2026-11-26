@@ -13,12 +13,13 @@ export const GlobalStyle = createGlobalStyle`
     font-family: ${({ theme }) => theme.fonts.body};
     font-size: ${({ theme }) => theme.fontSizes.m};
     color: ${({ theme }) => theme.colors.text};
-    background-color: ${({ theme }) => theme.colors.background};
+    background-color: ${({ theme }) => theme.colors.backgroundEdge};
     background-image:
       linear-gradient(${({ theme }) => theme.colors.gridLarge} 1px, transparent 1px),
       linear-gradient(90deg, ${({ theme }) => theme.colors.gridLarge} 1px, transparent 1px),
       linear-gradient(${({ theme }) => theme.colors.gridSmall} 1px, transparent 1px),
-      linear-gradient(90deg, ${({ theme }) => theme.colors.gridSmall} 1px, transparent 1px);
-    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+      linear-gradient(90deg, ${({ theme }) => theme.colors.gridSmall} 1px, transparent 1px),
+      radial-gradient(circle, ${({ theme }) => theme.colors.backgroundCenter}, ${({ theme }) => theme.colors.backgroundEdge});
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px, 100% 100%;
   }
 `
