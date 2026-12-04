@@ -1,7 +1,6 @@
 import { createContext, useState } from 'react'
 import { useFetch } from '../hooks/useFetch'
 import { SANITY_URL, DRAWINGS_QUERY } from '../data/api'
-import { getDay } from '../utils/getDay'
 import type { Drawing, DrawingsResponse } from '../types/drawing.types'
 import type { ProviderProps } from './ThemeContext'
 
@@ -25,17 +24,6 @@ export const GameContext = createContext<GameContextProps>({
   addAnswer: () => {}
 })
 
-const getTodaysDrawings = (allDrawings: Drawing[]) => {
-  const todaysDrawings: Drawing[] = []
-  const start = (getDay() - 1) * 5
-
-  for (let i = 0; i < 5; i++) {
-    todaysDrawings.push(allDrawings[(start + i) % allDrawings.length])
-  }
-
-  return todaysDrawings
-}
-
 const getSavedAnswers = () => {
   const saved = localStorage.getItem('game')
 
@@ -54,7 +42,7 @@ export const GameContextProvider = ({ children }: ProviderProps) => {
   const { data } = useFetch<DrawingsResponse>(`${SANITY_URL}?query=${encodeURIComponent(DRAWINGS_QUERY)}`)
   const [answers, setAnswers] = useState<Answer[]>(getSavedAnswers())
 
-  const drawings = data ? getTodaysDrawings(data.result) : []
+  const drawings = data ? data.result : []
   const points = answers.filter((answer) => answer.correct).length
 
   const addAnswer = (guess: string) => {

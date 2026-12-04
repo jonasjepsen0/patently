@@ -1,5 +1,5 @@
 import { useContext, useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Navigate } from 'react-router-dom'
 import { GameContext } from '../contexts/GameContext'
 import type { GameContextProps } from '../contexts/GameContext'
 import { correctGuess } from '../utils/correctGuess'
@@ -52,18 +52,16 @@ export const Play = () => {
       {showAnswer ? (
         <div className="answer">
           <p>{answers[index].correct ? 'Correct!' : 'Wrong!'} It was {drawing.name}</p>
-
-          {answers.length < 5 ? (
-            <button type="button" onClick={() => setShowAnswer(false)}>Next</button>
-          ) : (
-            <Link to="/result">See result</Link>
-          )}
+          <button type="button" autoFocus onClick={() => setShowAnswer(false)}>
+            {answers.length < 5 ? 'Next' : 'See result'}
+          </button>
         </div>
       ) : (
         <form onSubmit={handleSubmit}>
           <input
             type="text"
             placeholder="Guess the invention"
+            autoFocus
             value={guess}
             onChange={(event) => setGuess(event.target.value)}
           />
